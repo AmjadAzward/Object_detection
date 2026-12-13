@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220">
+<defs><linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#101a43"/><stop offset=".68" stop-color="#293ec9"/><stop offset="1" stop-color="#753fd5"/></linearGradient></defs>
+<rect width="960" height="220" rx="22" fill="url(#bg)"/>
+<g font-family="Verdana,sans-serif" fill="white"><text x="56" y="108" font-weight="bold" font-size="72">Detectify</text><text x="60" y="162" font-size="24" fill="#b5ffe4">Object detection with YOLOv8n</text></g>
+<g fill="none" stroke="white" stroke-width="8"><path d="M717 87V44h43m53 0h43v43m0 46v43h-43m-53 0h-43v-43"/></g><circle cx="787" cy="110" r="34" fill="#9effbc"/>
+</svg>

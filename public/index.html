@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detectify | Object detection</title>
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;color:#142044;background:#f5f7ff;margin:auto;padding:0 5%;max-width:1190px}
+header,section,nav{display:flex;align-items:center;gap:12px}header{padding:24px 0;border-bottom:1px solid #d9def0;font-size:22px;font-weight:750}
+a{color:#2543bf;font-size:15px;margin-left:auto}main{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:5vh 0}
+h1{font-size:clamp(42px,5vw,72px);letter-spacing:-.06em;line-height:1.03;margin:18px 0}span{color:#284ce5}
+p{color:#56617d;line-height:1.6}small{font:bold 13px monospace;color:#2944bc;letter-spacing:.08em}
+button{padding:14px 19px;background:#2345d7;color:white;border:0;border-radius:12px;font:bold 15px system-ui;cursor:pointer}
+button+button{background:#e1e7ff;color:#203fae}nav{margin:28px 0;flex-wrap:wrap}
+figure{margin:0;background:white;padding:12px;border-radius:24px;box-shadow:0 15px 60px #14204417;text-align:center}
+canvas{display:block;max-width:100%;max-height:62vh;border-radius:15px;margin:auto}
+figcaption{padding:12px 0 2px;font-size:14px}input{accent-color:#2548db;flex:1;min-width:60px}
+@media(max-width:730px){main{display:block}figure{margin-top:25px}header{padding:14px 0}}
+</style>
+<header><img src="icon.svg" alt="" width="38">Detectify<a href="https://github.com/AmjadAzward/Object_detection">GitHub</a></header>
+<main><article><small>YOLOv8n / 80 OBJECT CLASSES</small>
+<h1>Find objects<br><span>in a photo.</span></h1>
+<p>Choose a photo to see labels and confidence scores. Your image stays in this browser.</p>
+<nav><button id="choose">Choose image</button><button id="sample">Try sample</button></nav>
+<input hidden id="file" type="file" accept="image/*">
+<section><label for="threshold">Min. confidence</label><input id="threshold" type="range" min="10" max="95" value="40"><output id="score">40%</output></section>
+</article>
+<figure><canvas width="640" height="800"></canvas><figcaption role="status">Loading sample…</figcaption></figure></main>
+<script src="ort.wasm.min.js"></script>
+<script src="app.js"></script>
+</html>

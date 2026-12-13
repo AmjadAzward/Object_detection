@@ -1,33 +1,40 @@
-# Detectify: Real-Time Object Detection with OpenCV & YOLOv5
+<div align="center">
 
-[Detectify Real-Time Object Detection Demo](https://www.linkedin.com/posts/amjad-a-076262297_artificialintelligence-deeplearning-computervision-activity-7373998202737340416-N6ce?utm_source=share&utm_medium=member_android&rcm=ACoAAEfDO9oBuT2o5tjIu7AbvExEyr8X78arUeg)
+![Detectify — Object detection with YOLOv8n](assets/banner.svg)
 
-<img width="1919" height="802" alt="image" src="https://github.com/user-attachments/assets/d6b6f042-37b3-4365-8c06-b0bbc020de68" />
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-111827?style=for-the-badge&logo=vercel)](https://detectify-amjad.vercel.app)
+![YOLOv8n](https://img.shields.io/badge/YOLO-v8n-7042DB?style=for-the-badge)
+![ONNX Runtime](https://img.shields.io/badge/ONNX-Runtime_Web-2453CF?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-008774?style=for-the-badge&logo=opencv&logoColor=white)
 
-<img width="1919" height="840" alt="image" src="https://github.com/user-attachments/assets/a3a43fc0-b0fd-4fa0-af2a-4c970456c160" />
+**Detectify marks objects in photos with bounding boxes, labels, and confidence scores.**
 
+[Live demo](https://detectify-amjad.vercel.app) · [Open in Colab](https://colab.research.google.com/github/AmjadAzward/Object_detection/blob/main/Object%20Detection.ipynb) · [Run locally](#run-locally)
 
-## About the Project
-Detectify is a real-time object detection system powered by **YOLOv5** and **OpenCV**.  
-With just a webcam or video stream, Detectify can recognize multiple objects instantly and display them with **bounding boxes, class labels, and confidence scores**.  
+</div>
 
-This project was built as part of the **Real-Time Object Detection Bootcamp** to learn how deep learning models can be integrated into practical AI applications.  
+## Try Detectify
 
----
+Open the demo and choose a photo or use the street scene provided. Move the confidence slider to hide weaker predictions or reveal more candidates. The first visit downloads the model and runtime. Your photos stay in your browser.
 
-## Features
-- Real-time object detection on webcam/video
-- Inference on static images
-- Bounding boxes + labels + confidence scores
-- Adjustable confidence thresholds
-- Runs on both **CPU & GPU**
+| Version | What you can do |
+| --- | --- |
+| Browser | Detect objects across 80 COCO classes using YOLOv8n and ONNX Runtime Web. |
+| [Python notebook](Object%20Detection.ipynb) | Annotate images and videos, capture webcam snapshots in Colab, and experiment with training on COCO128. |
 
----
+## Run locally
 
-##  Tech Used
-- **Python 3.8+**
-- **OpenCV**
-- **PyTorch**
-- **YOLOv5 (pre-trained on COCO dataset)**
+Install Node.js and Python 3, then run these commands from the repository root.
 
----
+```sh
+npm ci
+npm run build
+python3 -m http.server 8000 --directory public
+```
+
+Open [localhost:8000](http://localhost:8000). Vercel runs the same build and serves the `public` folder.
+
+## Credits
+
+[Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) · [ONNX model export](https://huggingface.co/salim4n/yolov8n-detect-onnx) · [Sample photo](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/assets/bus.jpg)
