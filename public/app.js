@@ -35,7 +35,10 @@ function draw() {
   statusLine.textContent = kept.length+' object'+(kept.length===1?'':'s')+' detected'
 }
 
-async function detect(url) {
+const sample = document.querySelector('#sample')
+async function detect(url, preview = false) {
+  sample.textContent = 'Try sample'
+  statusLine.textContent = 'Loading image…'
   const id = ++version
   current = null
   const img = new Image()
@@ -48,6 +51,18 @@ async function detect(url) {
     canvas.width = Math.round(w*2)
     canvas.height = Math.round(h*2)
     ctx.drawImage(img,0,0,canvas.width,canvas.height)
+    if (url === 'bus.jpg') {
+      if (preview) {
+        statusLine.textContent = 'Press Try sample to reveal the detections.'
+      } else {
+        threshold.value = 40
+        document.querySelector('#score').textContent = '40%'
+        current = {img, boxes: sampleBoxes}
+        sample.textContent = 'Hide detections'
+        draw()
+      }
+      return
+    }
     statusLine.textContent = session ? 'Detecting…' : 'Loading detection model…'
     const buffer = document.createElement('canvas')
     buffer.width = buffer.height = 640
@@ -63,6 +78,7 @@ async function detect(url) {
     ort.env.wasm.numThreads = 1
     session ??= ort.InferenceSession.create('yolov8n.onnx')
     const model = await session
+    if (id !== version) return
     const result = await model.run({[model.inputNames[0]]:new ort.Tensor('float32',data,[1,3,640,640])})
     if (id !== version) return
     const {data:out,dims} = result[model.outputNames[0]]
@@ -98,5 +114,5 @@ threshold.oninput = () => {
   document.querySelector('#score').textContent = threshold.value+'%'
   draw()
 }
-document.querySelector('#sample').onclick = () => detect('bus.jpg')
-detect('bus.jpg')
+sample.onclick = () => detect('bus.jpg', current?.boxes === sampleBoxes)
+detect('bus.jpg', true)

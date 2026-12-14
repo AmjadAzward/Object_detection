@@ -16,7 +16,7 @@
 
 ## Try Detectify
 
-Open the demo and choose a photo or use the street scene provided. Move the confidence slider to hide weaker predictions or reveal more candidates. The first visit downloads the model and runtime. Your photos stay in your browser.
+Open the demo and choose a photo or use the street scene provided. Move the confidence slider to hide weaker predictions or reveal more candidates. The sample uses saved YOLOv8n results. Choosing your own image downloads the model and runtime. Your photos stay in your browser.
 
 | Version | What you can do |
 | --- | --- |
